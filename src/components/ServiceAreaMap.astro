@@ -1,4 +1,5 @@
 ---
+import { business } from "../data/business.mjs";
 import "leaflet/dist/leaflet.css";
 import { serviceAreaCities } from "../data/service-areas";
 
@@ -21,7 +22,7 @@ const mapCities = serviceAreaCities.map((city) => ({
   data-service-area-index
 >
   <aside class="service-area-index-intro">
-    <a class="service-map-logo" href="/" aria-label="V12 Electric home">
+    <a class="service-map-logo" href="/" aria-label={`${business.name} home`}>
       <img src="/images/v12-map-pin-mark.png" width="1089" height="446" alt="" />
       <span>Electric</span>
     </a>
@@ -62,7 +63,7 @@ const mapCities = serviceAreaCities.map((city) => ({
       data-leaflet-map
       data-carto-key={cartoKey}
       role="region"
-      aria-label="Interactive map of V12 Electric service areas in the Coachella Valley"
+      aria-label={`Interactive map of ${business.name} service areas in the Coachella Valley`}
       tabindex="0"
     ></div>
     <p class="service-map-gesture-hint" data-map-hint aria-hidden="true"></p>

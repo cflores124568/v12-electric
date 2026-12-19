@@ -1,4 +1,5 @@
 ---
+import { business } from "../data/business.mjs";
 import InteriorLayout from "../layouts/InteriorLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import { serviceAreaCities } from "../data/service-areas";
@@ -8,21 +9,20 @@ import Arrow from "../components/Arrow.astro";
 const bookingUrl = import.meta.env.PUBLIC_HOUSECALL_PRO_BOOKING_URL;
 const contactEmail = import.meta.env.PUBLIC_CONTACT_EMAIL;
 const formEndpoint = import.meta.env.PUBLIC_FORM_ENDPOINT;
-const phoneNumber = "+17605676593";
-const phoneDisplay = "(760) 567-6593";
+const { phone: phoneNumber, phoneDisplay } = business;
 const textLink = `sms:${phoneNumber}`;
 ---
 
 <InteriorLayout
-  title="Contact V12 Electric | Coachella Valley Electrician"
-  description="Call or text V12 Electric at (760) 567-6593, or request a quote for electrical service in Palm Springs and across the Coachella Valley."
+  title={`Contact ${business.name} | Coachella Valley Electrician`}
+  description={`Call or text ${business.name} at ${business.phoneDisplay}, or request a quote for electrical service in Palm Springs and across the Coachella Valley.`}
   image="/images/contact-hero-service-van-v2.webp"
-  imageAlt="V12 Electric service van ready for an appointment in the Coachella Valley"
+  imageAlt={`${business.name} service van in the Coachella Valley`}
   breadcrumbs={[{ name: "Contact", path: "/contact/" }]}
   structuredData={{
     "@type": "ContactPage",
-    "@id": "https://v12electric.com/contact/#webpage",
-    about: { "@id": "https://v12electric.com/#business" },
+    "@id": `${business.url}/contact/#webpage`,
+    about: { "@id": `${business.url}/#business` },
   }}
   active="contact"
   showCta={false}
@@ -30,15 +30,15 @@ const textLink = `sms:${phoneNumber}`;
   <PageHero
     eyebrow="Get in touch"
     title="Tell us what is going on."
-    description="Call or text (760) 567-6593 about a repair, an upgrade, an EV charger, lighting, or something you are planning."
+    description={`Call or text ${business.phoneDisplay} about a repair, an upgrade, an EV charger, lighting, or something you are planning.`}
     image="/images/contact-hero-service-van-v2.webp"
-    alt="V12 Electric service van ready for an appointment in the Coachella Valley"
+    alt={`${business.name} service van in the Coachella Valley`}
   />
 
   <section class="contact-section section-pad">
     <div class="contact-intro" data-reveal="up">
       <p class="section-label">Fastest way in</p>
-      <h2>Call or text. We answer.</h2>
+      <h2>Call or text us.</h2>
       <p class="body-large">
         Send the city, what is happening, and a photo of the panel if you have one. That is usually
         enough for us to tell you whether it is a same-day visit or something to schedule.
@@ -59,7 +59,7 @@ const textLink = `sms:${phoneNumber}`;
       </dl>
 
       <div class="contact-action-panel">
-        <p class="section-label">Straight to Eric</p>
+        <p class="section-label">Request an estimate</p>
         <p>Text is fine. Photos help.</p>
         <div class="contact-action-row">
           <a class="button button-primary" href={`tel:${phoneNumber}`}>Call {phoneDisplay}</a>
@@ -71,7 +71,7 @@ const textLink = `sms:${phoneNumber}`;
         bookingUrl && (
           <div class="booking-panel">
             <p class="section-label">Online scheduling</p>
-            <p>Choose a time through the V12 Housecall Pro booking page.</p>
+            <p>Choose a time through the {business.shortName} Housecall Pro booking page.</p>
             <a class="button button-primary" href={bookingUrl} target="_blank" rel="noreferrer">
               Schedule online <Arrow />
             </a>
@@ -80,10 +80,11 @@ const textLink = `sms:${phoneNumber}`;
       }
     </div>
 
+    {(formEndpoint || contactEmail) ? (
     <div class="inquiry-panel" data-reveal="up">
       <div class="inquiry-head">
         <h2>Get a written estimate.</h2>
-        <p>Four questions. We call back within one business day.</p>
+        <p>Tell us about the work and how to reach you.</p>
       </div>
 
       <a class="inquiry-call" href={`tel:${phoneNumber}`}>
@@ -137,10 +138,10 @@ const textLink = `sms:${phoneNumber}`;
         </p>
 
         <button class="button button-primary" type="submit">
-          Get my estimate <Arrow />
+          {formEndpoint ? "Get my estimate" : "Open email draft"} <Arrow />
         </button>
 
-        <p class="form-trust">Licensed, bonded, insured. CA Lic. #1114737. We do not share your information.</p>
+        <p class="form-trust">Licensed, bonded, insured. CA Lic. #{business.licenseNumber}. We do not share your information.</p>
         <p class="form-note">
           Rather talk it through? Call or text <a href={`tel:${phoneNumber}`}>{phoneDisplay}</a>.
         </p>
@@ -150,10 +151,20 @@ const textLink = `sms:${phoneNumber}`;
       <div class="inquiry-success" data-inquiry-success hidden>
         <p class="section-label">Request received</p>
         <h3>Got it.</h3>
-        <p>We will call you back within one business day. If it cannot wait, call or text {phoneDisplay} and we will pick it up now.</p>
+        <p>We received your project details and will follow up by phone.</p>
         <a class="button button-primary" href={`tel:${phoneNumber}`}>Call {phoneDisplay}</a>
       </div>
     </div>
+    ) : (
+      <div class="inquiry-panel">
+        <div class="inquiry-head">
+          <h2>What to include in a text</h2>
+          <p>Start with your city and the work you need. For new equipment, include the model and where you want it installed.</p>
+          <p>For example, “I’m in Palm Desert and need a charger in the garage. The panel is on the opposite side of the house.”</p>
+        </div>
+        <a class="button button-primary" href={textLink}>Start a text <Arrow /></a>
+      </div>
+    )}
   </section>
 
   <section class="contact-close">
@@ -161,10 +172,11 @@ const textLink = `sms:${phoneNumber}`;
       <p class="section-label">Palm Springs to Coachella</p>
       <h2>Start with a call or text.</h2>
     </div>
-    <a class="button button-light" href={`tel:${phoneNumber}`}>Call V12 Electric <Arrow /></a>
+    <a class="button button-light" href={`tel:${phoneNumber}`}>Call {business.name} <Arrow /></a>
   </section>
 
   <script>
+    import { business } from "../data/business.mjs";
     const form = document.querySelector<HTMLFormElement>("[data-inquiry-form]");
     const success = document.querySelector<HTMLElement>("[data-inquiry-success]");
     const status = form?.querySelector<HTMLElement>(".form-status");
@@ -244,7 +256,7 @@ const textLink = `sms:${phoneNumber}`;
           return;
         } catch {
           status.dataset.tone = "error";
-          status.textContent = "That did not send. Call or text (760) 567-6593 and we will take the details directly.";
+          status.textContent = `That did not send. Call or text ${business.phoneDisplay} and we will take the details directly.`;
           submit.disabled = false;
           return;
         }
@@ -254,11 +266,11 @@ const textLink = `sms:${phoneNumber}`;
       const email = form.dataset.contactEmail;
       if (!email) {
         status.dataset.tone = "error";
-        status.textContent = "The form is not connected yet. Call or text (760) 567-6593 and we will help right now.";
+        status.textContent = `The form is not connected yet. Call or text ${business.phoneDisplay} and we will help right now.`;
         return;
       }
 
-      const subject = `V12 Electric inquiry: ${payload.service || "Electrical service"}`;
+      const subject = `${business.name} inquiry: ${payload.service || "Electrical service"}`;
       const body = [
         `Name: ${payload.name}`,
         `Phone: ${payload.phone}`,

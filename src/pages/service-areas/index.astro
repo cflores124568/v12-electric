@@ -1,4 +1,5 @@
 ---
+import { business } from "../../data/business.mjs";
 import InteriorLayout from "../../layouts/InteriorLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import ServiceAreaMap from "../../components/ServiceAreaMap.astro";
@@ -12,19 +13,19 @@ const heroAlt =
   "A contemporary Palm Desert estate with layered architectural and landscape lighting at night";
 const cityListSchema = {
   "@type": "ItemList",
-  name: "V12 Electric service areas",
+  name: `${business.name} service areas`,
   itemListElement: serviceAreaCities.map((city, index) => ({
     "@type": "ListItem",
     position: index + 1,
     name: `${city.city} electrician`,
-    url: `https://v12electric.com/service-areas/${city.slug}/`,
+    url: `${business.url}/service-areas/${city.slug}/`,
   })),
 };
 ---
 
 <InteriorLayout
-  title="Coachella Valley Service Areas | V12 Electric"
-  description="V12 Electric serves the Coachella Valley — Palm Springs through Coachella — with local utility, permit, and property knowledge behind every electrical project."
+  title={`Coachella Valley Service Areas | ${business.name}`}
+  description={`${business.name} serves the Coachella Valley — Palm Springs through Coachella — with local utility, permit, and property knowledge behind every electrical project.`}
   image={heroImage}
   imageAlt={heroAlt}
   breadcrumbs={[{ name: "Service Areas", path: "/service-areas/" }]}
@@ -34,7 +35,7 @@ const cityListSchema = {
   <PageHero
     eyebrow="Service area"
     title="Coachella Valley."
-    description="From Desert Hot Springs to Coachella, V12 Electric works with the utility, the permit authority, and the property conditions that belong to each city — not a service radius drawn on a map."
+    description={`From Desert Hot Springs to Coachella, ${business.name} works with the utility, the permit authority, and the property conditions that belong to each city — not a service radius drawn on a map.`}
     image={heroImage}
     alt={heroAlt}
   />

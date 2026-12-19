@@ -1,3 +1,4 @@
+import { business } from "./business.mjs";
 export interface FaqItem {
   question: string;
   answer: string;
@@ -5,24 +6,24 @@ export interface FaqItem {
 
 export const homeFaqs: readonly FaqItem[] = [
   {
-    question: "What areas does V12 Electric serve?",
+    question: `What areas does ${business.name} serve?`,
     answer:
-      "V12 Electric serves Palm Springs, Cathedral City, Desert Hot Springs, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella in California's Coachella Valley.",
+      `${business.name} serves Palm Springs, Cathedral City, Desert Hot Springs, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella in California's Coachella Valley.`,
   },
   {
-    question: "What electrical services does V12 Electric provide?",
+    question: `What electrical services does ${business.name} provide?`,
     answer:
       "Services include EV charger installation, panel and service upgrades, residential and commercial electrical work, inspections, troubleshooting, smart-home wiring, Lutron lighting controls, and electrical design planning.",
   },
   {
     question: "How do I request an electrical quote?",
     answer:
-      "Call or text (760) 567-6593, or send the project city, service needed, and a short description through the contact form. Photos of the panel and work area can help clarify the next step.",
+      `Call or text ${business.phoneDisplay} with the city, a short description of the work, and a photo of the panel if you have one. A written estimate follows. For urgent work, call to check availability.`,
   },
   {
     question: "Does an EV charger or panel upgrade require a permit?",
     answer:
-      "Permit and inspection requirements depend on the property and scope. V12 Electric reviews capacity, equipment, utility requirements, routing, and the local permit path before installation is scheduled.",
+      `Permit and inspection requirements depend on the property and scope. ${business.name} reviews capacity, equipment, utility requirements, routing, and the local permit path before installation is scheduled.`,
   },
 ] as const;
 
@@ -46,7 +47,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     {
       question: "Do you work directly with builders and general contractors?",
       answer:
-        "Yes. V12 Electric coordinates with builders, designers, and other trades through rough-in and finish, and attends coordination meetings when the schedule calls for it.",
+        `Yes. ${business.name} coordinates with builders, designers, and other trades through rough-in and finish, and attends coordination meetings when the schedule calls for it.`,
     },
     {
       question: "How is a whole-system project priced?",
@@ -55,9 +56,9 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     },  ],
   "ev-charger-installation": [
     {
-      question: "Can V12 Electric install Tesla and universal Level 2 chargers?",
+      question: `Can ${business.name} install Tesla and universal Level 2 chargers?`,
       answer:
-        "Yes. V12 Electric installs Tesla Wall Connectors and universal Level 2 charging equipment with a dedicated circuit, suitable mounting, and a route planned around the parking location.",
+        `Yes. ${business.name} installs Tesla Wall Connectors and universal Level 2 charging equipment with a dedicated circuit, suitable mounting, and a route planned around the parking location.`,
     },
     {
       question: "Do I need a panel upgrade for a Level 2 EV charger?",
@@ -107,7 +108,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     },  ],
   "residential-electrical": [
     {
-      question: "What residential electrical work does V12 Electric handle?",
+      question: `What residential electrical work does ${business.name} handle?`,
       answer:
         "Residential work includes repairs, remodel and addition wiring, outlets, switches, GFCI protection, ceiling fans, fixtures, appliance circuits, outdoor electrical, panel work, and safety corrections.",
     },
@@ -135,7 +136,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     {
       question: "What types of commercial electrical work are available?",
       answer:
-        "V12 Electric supports retail, galleries, offices, and other businesses with lighting, tenant-improvement wiring, dedicated equipment circuits, service work, maintenance, troubleshooting, and code corrections.",
+        `${business.name} supports retail, galleries, offices, and other businesses with lighting, tenant-improvement wiring, dedicated equipment circuits, service work, maintenance, troubleshooting, and code corrections.`,
     },
     {
       question: "Can work be coordinated around business operations?",
@@ -192,7 +193,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     {
       question: "Can you diagnose flickering lights or dead outlets?",
       answer:
-        "Yes. V12 Electric traces the affected circuit and checks devices, connections, protection, loads, and upstream equipment before recommending a repair.",
+        `Yes. ${business.name} traces the affected circuit and checks devices, connections, protection, loads, and upstream equipment before recommending a repair.`,
     },
     {
       question: "Is replacing a breaker always the solution?",
@@ -233,7 +234,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     {
       question: "Do you install the devices, or only the wiring?",
       answer:
-        "Both are possible. V12 Electric can install and connect the devices, or provide the electrical infrastructure for an integrator to commission the system.",
+        `Both are possible. ${business.name} can install and connect the devices, or provide the electrical infrastructure for an integrator to commission the system.`,
     },  ],
   "lutron-lighting-controls": [
     {
@@ -259,7 +260,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     {
       question: "Who sets the lighting scenes?",
       answer:
-        "V12 Electric programs and tunes the scenes on site, at night, with you present, then labels the keypads and leaves the programming documented.",
+        `${business.name} programs and tunes the scenes on site, at night, with you present, then labels the keypads and leaves the programming documented.`,
     },  ],
   "design-planning": [
     {
@@ -268,9 +269,9 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
         "It can include plan review, loads, equipment, panels, fixture and device locations, switching, controls, routing, trade coordination, and infrastructure for future needs.",
     },
     {
-      question: "Who does V12 Electric coordinate with?",
+      question: `Who does ${business.name} coordinate with?`,
       answer:
-        "V12 Electric can coordinate electrical decisions with homeowners, builders, designers, architects, equipment vendors, and other trades involved in the project.",
+        `${business.name} can coordinate electrical decisions with homeowners, builders, designers, architects, equipment vendors, and other trades involved in the project.`,
     },
     {
       question: "Why plan electrical work before construction begins?",
@@ -278,7 +279,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
         "Early planning exposes capacity, access, routing, equipment, and sequencing issues while they are still easier to solve and before finished work has to change.",
     },
     {
-      question: "Can V12 Electric review plans drawn by someone else?",
+      question: `Can ${business.name} review plans drawn by someone else?`,
       answer:
         "Yes. Plans from an architect, designer, or another contractor can be reviewed, with conflicts, omissions, and capacity concerns returned in writing.",
     },
@@ -291,14 +292,14 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
 
 export const serviceAreaFaqs: readonly FaqItem[] = [
   {
-    question: "Which cities does V12 Electric serve?",
+    question: `Which cities does ${business.name} serve?`,
     answer:
-      "V12 Electric works throughout the Coachella Valley: Palm Springs, Cathedral City, Desert Hot Springs, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella. Each city has its own page with local services, utility, and permit details.",
+      `${business.name} works throughout the Coachella Valley: Palm Springs, Cathedral City, Desert Hot Springs, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella. Each city has its own page with local services, utility, and permit details.`,
   },
   {
     question: "Do permit requirements change from city to city?",
     answer:
-      "Yes. Each city runs its own building department, and requirements depend on the scope of the work. V12 Electric identifies the likely permit path for the property and accounts for inspection timing before installation is scheduled.",
+      `Yes. Each city runs its own building department, and requirements depend on the scope of the work. ${business.name} identifies the likely permit path for the property and accounts for inspection timing before installation is scheduled.`,
   },
   {
     question: "Is the work different in one part of the valley than another?",
@@ -308,7 +309,7 @@ export const serviceAreaFaqs: readonly FaqItem[] = [
   {
     question: "What if the property sits outside the Coachella Valley?",
     answer:
-      "Send the address and a short description of the work. V12 Electric will confirm whether it is close enough to cover before anything is scheduled.",
+      `Send the address and a short description of the work. ${business.name} will confirm whether it is close enough to cover before anything is scheduled.`,
   },
 ] as const;
 

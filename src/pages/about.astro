@@ -1,41 +1,37 @@
 ---
+import { business } from "../data/business.mjs";
 import InteriorLayout from "../layouts/InteriorLayout.astro";
 import PageHero from "../components/PageHero.astro";
 import LutronCredential from "../components/LutronCredential.astro";
 ---
 
 <InteriorLayout
-  title="About V12 Electric | Coachella Valley Electrician"
-  description="Eric owns and runs V12 Electric, a licensed Coachella Valley electrician working from a residential and IBEW commercial background."
+  title={`About ${business.name} | Coachella Valley Electrician`}
+  description={`Learn how ${business.name} plans, installs, and tests residential and commercial electrical systems across the Coachella Valley.`}
   image="/images/about-hero-desert-worksite-v4.webp"
-  imageAlt="V12 Electric hard hat, tools, and plans on a jobsite table with a tablet showing an electrical drawing"
+  imageAlt={`${business.name} hard hat, tools, and plans on a jobsite table with a tablet showing an electrical drawing`}
   breadcrumbs={[{ name: "About", path: "/about/" }]}
   structuredData={{
     "@type": "AboutPage",
-    "@id": "https://v12electric.com/about/#webpage",
-    about: { "@id": "https://v12electric.com/#business" },
+    "@id": `${business.url}/about/#webpage`,
+    about: { "@id": `${business.url}/#business` },
   }}
   active="about"
 >
   <PageHero
-    eyebrow="About V12"
-    title="Who shows up."
-    description="Eric answers the phone, writes the estimate, and is on the job."
+    eyebrow="Coachella Valley"
+    title={`About ${business.name}.`}
+    description={`Residential and commercial electrical work from Palm Springs to Coachella. CA license #${business.licenseNumber}, bonded and insured.`}
     image="/images/about-hero-desert-worksite-v3.webp"
     alt="Electrical plans and tools inside a desert home under construction"
   />
 
   <section class="about-statement section-pad">
-    <p class="section-label" data-reveal="up">How V12 got here</p>
+    <p class="section-label" data-reveal="up">Our standards</p>
     <div data-reveal="up">
-      <h2>We would rather spend an hour looking than a week fixing a guess.</h2>
+      <h2>Residential work, held to a commercial standard.</h2>
       <p class="body-large">
-        Eric started out working with his older brother at Desert Elite Electric. From there he
-        went through a franchise operation, which is where you learn how a job gets scheduled,
-        priced, and closed out. He finished formal training, then worked through the IBEW on
-        commercial and industrial jobs — where the drawings are right, the labeling gets checked,
-        and nobody improvises. V12 Electric came out of all of it: residential and commercial work
-        held to a commercial standard, with the estimate in writing before anyone opens a wall.
+        A kitchen remodel and a commercial build-out both depend on details that disappear behind drywall. We review equipment locations, mark device positions, and coordinate wiring with the other trades. You get a written scope before installation and a clear record of the circuits when the job is done.
       </p>
     </div>
   </section>
@@ -51,35 +47,32 @@ import LutronCredential from "../components/LutronCredential.astro";
       />
     </figure>
     <div class="about-grid-copy" data-reveal="up">
-      <p class="section-label">Why it stays consistent</p>
-      <h2>The person who quotes it is the person who installs it.</h2>
+      <p class="section-label">Lighting design</p>
+      <h2>Plan the lighting room by room.</h2>
       <p class="body-large">
-        Plenty of shops send whoever is free that morning. You explain the job to an estimator,
-        then explain it again to an installer seeing the panel for the first time. V12 does not
-        work that way. Eric quotes it and Eric installs it — and the same goes for the lighting,
-        because the panel decides what the controls can do.
+        A kitchen needs bright work surfaces for cooking and softer light at dinner. We plan the fixtures, wiring, and controls together so you can change the lighting from one keypad.
       </p>
       <LutronCredential compact />
     </div>
   </section>
 
   <section class="values section-pad">
-    <p class="section-label" data-reveal="up">Every job, in this order</p>
+    <p class="section-label" data-reveal="up">What every job includes</p>
     <div class="value-list">
       <article data-reveal="up">
         <span>01</span>
-        <h2>We open the panel.</h2>
-        <p>Capacity, breaker condition, grounding, and what is already on each circuit — before any number gets quoted.</p>
+        <h2>Panel inspection.</h2>
+        <p>Capacity, breaker condition, grounding, and what is on each circuit, checked before any number is quoted.</p>
       </article>
       <article data-reveal="up" data-delay="1">
         <span>02</span>
-        <h2>You get it in plain English.</h2>
-        <p>What is wrong, what it takes to fix, what it costs, and what can wait. In writing.</p>
+        <h2>A written scope.</h2>
+        <p>What is wrong, what it takes to fix, what it costs, and what can wait, written out before work starts.</p>
       </article>
       <article data-reveal="up" data-delay="2">
         <span>03</span>
-        <h2>We leave it labeled.</h2>
-        <p>Typed directory, square runs, spare capacity. Easy to inspect, easy to add to.</p>
+        <h2>A labeled finish.</h2>
+        <p>Typed panel directory, square conduit runs, and spare capacity. The same standard on a house panel as on a commercial service.</p>
       </article>
     </div>
   </section>
@@ -94,6 +87,6 @@ import LutronCredential from "../components/LutronCredential.astro";
         loading="lazy"
       />
     </figure>
-    <blockquote data-reveal="up">Anyone can make it work on the day. The question is whether it is still right in ten years.</blockquote>
+    <blockquote data-reveal="up">Anyone can get a circuit working on install day. The test is whether the next electrician can open that panel in ten years and understand it.</blockquote>
   </section>
 </InteriorLayout>

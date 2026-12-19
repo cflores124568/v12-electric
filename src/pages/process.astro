@@ -1,48 +1,49 @@
 ---
+import { business } from "../data/business.mjs";
 import InteriorLayout from "../layouts/InteriorLayout.astro";
 import PageHero from "../components/PageHero.astro";
 
 const steps = [
   {
     number: "01",
-    title: "We come look",
-    copy: "We walk the property, pull the dead front, and see what is already on the panel. Repair calls start with a meter. Planned work starts with a walk through the rooms.",
+    title: "Inspection",
+    copy: "We inspect the panel, breaker condition, grounding, and circuit layout. Repair calls start with a meter. Planned work starts with a walk through the rooms the work touches.",
   },
   {
     number: "02",
-    title: "In writing",
-    copy: "Scope, materials, price, and what is not included. Permit path if the job needs one. Nothing starts until you have read it.",
+    title: "Written estimate",
+    copy: "Scope, materials, price, and what is not included. If the job needs a permit, the estimate names the permit path for your city and utility, SCE or IID. Nothing starts until you have read it.",
   },
   {
     number: "03",
-    title: "We do the work",
-    copy: "Agreed schedule, floors covered, cuts kept small. If something behind the wall changes the price, you hear it before we keep going.",
+    title: "Install",
+    copy: "The schedule is agreed ahead of time, floors are covered, and cuts are kept small. If something behind the wall changes the price, we explain the change before proceeding.",
   },
   {
     number: "04",
     title: "Test and label",
-    copy: "Every circuit loaded and verified, the directory typed, and a walkthrough so you know exactly what changed.",
+    copy: "Every circuit is loaded and verified, the panel directory is typed, and we walk you through what changed. On permitted work we meet the inspector at the property.",
   },
 ] as const;
 
 const processSchema = {
   "@type": "HowTo",
-  name: "How V12 Electric completes an electrical project",
+  name: `How ${business.name} completes an electrical project`,
   description:
-    "V12 Electric's process for moving electrical repairs, upgrades, and planned projects from the first call through final testing.",
+    `${business.name}'s process for moving electrical repairs, upgrades, and planned projects from the first call through final testing.`,
   step: steps.map((step, index) => ({
     "@type": "HowToStep",
     position: index + 1,
     name: step.title,
     text: step.copy,
-    url: `https://v12electric.com/process/#step-${step.number}`,
+    url: `${business.url}/process/#step-${step.number}`,
   })),
 };
 ---
 
 <InteriorLayout
-  title="Electrical Project Process | V12 Electric"
-  description="How V12 Electric runs a job: we look at it, put the price in writing, do the work, then test and label it. Same order for planned and urgent work."
+  title={`Electrical Project Process | ${business.name}`}
+  description={`How a ${business.name} job runs: we inspect the property, write the estimate, complete installation, and test the circuits.`}
   image="/images/proof/process-hero-test.webp"
   imageAlt="Electrician testing an energized circuit with a circuit tracer"
   breadcrumbs={[{ name: "Process", path: "/process/" }]}
@@ -51,8 +52,8 @@ const processSchema = {
 >
   <PageHero
     eyebrow="How we work"
-    title="What actually happens."
-    description="Assessment, a written estimate, then the work. Same order every time — planned or urgent."
+    title="From first call to final test."
+    description="From the first walkthrough to the final test, see how we plan, price, and document your electrical work."
     image="/images/proof/process-hero-test.webp"
     alt="Electrician testing an energized circuit with a Klein circuit tracer"
   />
@@ -60,11 +61,9 @@ const processSchema = {
   <section class="process-intro section-pad">
     <p class="section-label" data-reveal="up">Before anything starts</p>
     <div data-reveal="up">
-      <h2>You will know the price before we start.</h2>
+      <h2>The price is in writing before work starts.</h2>
       <p class="body-large">
-        Every planned job runs the same way: we come look, we write it up, you decide. Urgent calls
-        run the same way on a shorter clock — we find the cause, tell you what the fix costs, and
-        wait for a yes before we open anything up.
+        We inspect the property before quoting planned work. For repairs, we explain the diagnosis and cost before asking you to approve the fix.
       </p>
     </div>
   </section>
@@ -97,14 +96,15 @@ const processSchema = {
       <p class="section-label">Working with your team</p>
       <h2>Builders, designers, and the other trades.</h2>
       <p class="body-large">
-        On new construction and remodels we are in the meetings, not waiting on a phone call.
-        Electrical answers land when framing needs them, not after drywall.
+        On new construction and remodels, we attend coordination meetings and walk the
+        framing with the builder. Device locations get marked on the studs before drywall, when
+        moving a box costs nothing.
       </p>
     </div>
   </section>
 
   <section class="handoff-band section-pad">
     <p class="section-label">The handoff</p>
-    <h2>Tested. Labeled. Explained.</h2>
+    <h2>The job ends with a tested, labeled panel and a walkthrough.</h2>
   </section>
 </InteriorLayout>

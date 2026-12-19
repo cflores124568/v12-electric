@@ -1,4 +1,5 @@
 ---
+import { business } from "../data/business.mjs";
 import "@fontsource/bebas-neue/latin-400.css";
 import "@fontsource/oxanium/latin-700.css";
 import "@fontsource/michroma/latin-400.css";
@@ -32,7 +33,7 @@ interface Props {
 const {
   title,
   description,
-  image = "/images/og-card.jpg",
+  image = business.socialImage,
   imageAlt,
   pageType = "website",
   breadcrumbs = [],
@@ -40,12 +41,12 @@ const {
   noIndex = false,
 } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL("https://v12electric.com");
+const siteUrl = Astro.site ?? new URL(business.url);
 const canonical = new URL(Astro.url.pathname, siteUrl);
 const pageImage = new URL(image, siteUrl);
 // Every page shares the same logo card so links always show the brand.
-const socialImage = new URL("/images/og-card.jpg", siteUrl);
-const socialImageAlt = "V12 Electric logo — Power, Lighting, Design";
+const socialImage = new URL(business.socialImage, siteUrl);
+const socialImageAlt = `${business.name} logo — Power, Lighting, Design`;
 const businessId = new URL("/#business", siteUrl).href;
 const websiteId = new URL("/#website", siteUrl).href;
 const webpageId = `${canonical.href}#webpage`;
@@ -53,26 +54,31 @@ const webpageId = `${canonical.href}#webpage`;
 const businessSchema = {
   "@type": "Electrician",
   "@id": businessId,
-  name: "V12 Electric",
+  name: business.name,
   url: new URL("/", siteUrl).href,
   description:
     "Coachella Valley electrical contractor for EV charging, panel upgrades, residential and commercial electrical work, repairs, lighting controls, and project planning.",
   logo: {
     "@type": "ImageObject",
-    url: new URL("/images/icon-512.png", siteUrl).href,
+    url: new URL(business.icon, siteUrl).href,
     width: 512,
     height: 512,
   },
   image: {
     "@type": "ImageObject",
-    url: new URL("/images/og-card.jpg", siteUrl).href,
+    url: new URL(business.socialImage, siteUrl).href,
     width: 1200,
     height: 630,
   },
-  telephone: "+17605676593",
+  identifier: {
+    "@type": "PropertyValue",
+    propertyID: "California contractor license",
+    value: business.licenseNumber,
+  },
+  telephone: business.phone,
   contactPoint: {
     "@type": "ContactPoint",
-    telephone: "+17605676593",
+    telephone: business.phone,
     contactType: "customer service",
     areaServed: "US-CA",
     availableLanguage: "English",
@@ -102,7 +108,7 @@ const websiteSchema = {
   "@type": "WebSite",
   "@id": websiteId,
   url: new URL("/", siteUrl).href,
-  name: "V12 Electric",
+  name: business.name,
   description: "Power, lighting, and electrical planning for Coachella Valley properties.",
   publisher: { "@id": businessId },
   inLanguage: "en-US",
@@ -164,7 +170,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": schemaGraph };
         ? "noindex, nofollow"
         : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"}
     />
-    <meta name="author" content="V12 Electric" />
+    <meta name="author" content={business.name} />
     <meta name="generator" content={Astro.generator} />
     <meta name="theme-color" content="#065bff" />
     <meta name="geo.region" content="US-CA" />
@@ -173,11 +179,11 @@ const jsonLd = { "@context": "https://schema.org", "@graph": schemaGraph };
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en-US" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
-    <link rel="icon" type="image/png" href="/images/icon-512.png" />
-    <link rel="apple-touch-icon" href="/images/icon-512.png" />
+    <link rel="icon" type="image/png" href={business.icon} />
+    <link rel="apple-touch-icon" href={business.icon} />
 
     <meta property="og:type" content={pageType} />
-    <meta property="og:site_name" content="V12 Electric" />
+    <meta property="og:site_name" content={business.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -200,9 +206,9 @@ const jsonLd = { "@context": "https://schema.org", "@graph": schemaGraph };
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
-    <aside class="mobile-contact-bar" aria-label="Contact V12 Electric">
-      <a href="tel:+17605676593">Call</a>
-      <a href="sms:+17605676593">Text</a>
+    <aside class="mobile-contact-bar" aria-label={`Contact ${business.name}`}>
+      <a href={`tel:${business.phone}`}>Call</a>
+      <a href={`sms:${business.phone}`}>Text</a>
     </aside>
   </body>
 </html>

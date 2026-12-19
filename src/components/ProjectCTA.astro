@@ -1,4 +1,5 @@
 ---
+import { business } from "../data/business.mjs";
 import Arrow from "./Arrow.astro";
 ---
 
@@ -8,7 +9,7 @@ import Arrow from "./Arrow.astro";
     <p>Call or text about a repair, an upgrade, a lighting project, or something you are planning.</p>
   </div>
   <a class="button button-light" href="/contact/">
-    Call or text V12 Electric
+    Call or text {business.name}
     <Arrow />
   </a>
 </section>

@@ -1,10 +1,11 @@
 ---
+import { business } from "../data/business.mjs";
 import { reviewProof } from "../data/reviews";
 import { googleReviewUrl } from "../data/site";
 import Arrow from "./Arrow.astro";
 import GoogleMark from "./GoogleMark.astro";
 
-const [featuredReview, ...remainingReviews] = reviewProof;
+const [featuredReview, ...remainingReviews] = reviewProof.filter((review) => review.excerpt);
 const supportingReviews = remainingReviews.slice(0, 3);
 ---
 
@@ -12,8 +13,8 @@ const supportingReviews = remainingReviews.slice(0, 3);
   <div class="review-feature section-pad" data-reveal="up">
     <div class="review-feature-copy">
       <p class="section-label">What customers say</p>
-      <h2 id="reviews-title">Straight answers. Clean work.</h2>
-      <blockquote>“{featuredReview.excerpt ?? featuredReview.text}”</blockquote>
+      <h2 id="reviews-title">Reviews from the Coachella Valley.</h2>
+      <blockquote>“{featuredReview.excerpt}”</blockquote>
       <footer>
         <strong>{featuredReview.author}</strong>
         <span>
@@ -21,14 +22,7 @@ const supportingReviews = remainingReviews.slice(0, 3);
           {featuredReview.date && ` · ${featuredReview.date}`}
         </span>
       </footer>
-      <details class="review-full">
-        <summary>Read full review <Arrow name="down" /></summary>
-        <p>“{featuredReview.text}”</p>
-        <p class="review-continuity">
-          Reviews appear as customers wrote them. Some were published under our previous business
-          name, TruLuxe Electric.
-        </p>
-      </details>
+      <p class="review-continuity">Excerpts from customer reviews published under our previous name, {business.formerName}.</p>
     </div>
 
     {
@@ -47,12 +41,13 @@ const supportingReviews = remainingReviews.slice(0, 3);
     }
   </div>
 
-  <aside class="contact-prompt section-pad" aria-label="Contact V12 Electric">
-    <h2>Call or text Eric.</h2>
-    <a class="contact-prompt-phone" href="tel:+17605676593">(760) 567-6593</a>
+  <aside class="contact-prompt section-pad" aria-label={`Contact ${business.name}`}>
+    <h2>Call or text us.</h2>
+    <a class="contact-prompt-phone" href={`tel:${business.phone}`}>{business.phoneDisplay}</a>
+    <p>Include the city, a short description of the work, and a photo of the panel if you have one. Written estimate follows. For urgent work, call to check availability.</p>
     <div class="contact-prompt-actions">
-      <a class="button button-outline" href="tel:+17605676593">Call <Arrow /></a>
-      <a class="button button-outline" href="sms:+17605676593">Text <Arrow /></a>
+      <a class="button button-outline" href={`tel:${business.phone}`}>Call <Arrow /></a>
+      <a class="button button-outline" href={`sms:${business.phone}`}>Text <Arrow /></a>
       <a class="button button-outline" href={googleReviewUrl} target="_blank" rel="noreferrer">
         <GoogleMark /> Leave a Google review <Arrow />
       </a>
@@ -64,7 +59,7 @@ const supportingReviews = remainingReviews.slice(0, 3);
   {
     supportingReviews.map((review) => (
       <article data-reveal="up">
-        <blockquote>“{review.text}”</blockquote>
+        <blockquote>“{review.excerpt}”</blockquote>
         <footer>
           {review.author} · {review.source === "Google" && <GoogleMark />} {review.source}
         </footer>

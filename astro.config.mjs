@@ -1,7 +1,8 @@
+import { business } from "./src/data/business.mjs";
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  site: "https://v12electric.com",
+  site: business.url,
   output: "static",
   server: {
     host: true,

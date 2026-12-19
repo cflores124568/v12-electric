@@ -1,4 +1,5 @@
 ---
+import { business } from "../../data/business.mjs";
 import InteriorLayout from "../../layouts/InteriorLayout.astro";
 import PageHero from "../../components/PageHero.astro";
 import ServiceIcon from "../../components/ServiceIcon.astro";
@@ -8,18 +9,18 @@ import Arrow from "../../components/Arrow.astro";
 
 const serviceListSchema = {
   "@type": "ItemList",
-  name: "V12 Electric services",
+  name: `${business.name} services`,
   itemListElement: services.map((service, index) => ({
     "@type": "ListItem",
     position: index + 1,
     name: service.title,
-    url: `https://v12electric.com/services/${service.slug}/`,
+    url: `${business.url}/services/${service.slug}/`,
   })),
 };
 ---
 
 <InteriorLayout
-  title="Electrical Services in Coachella Valley | V12 Electric"
+  title={`Electrical Services in Coachella Valley | ${business.name}`}
   description="Explore EV charging, panel upgrades, repairs, lighting controls, inspections, and residential and commercial electrical services across the Coachella Valley."
   image="/images/electrical-systems.webp"
   imageAlt="Electrician working inside an organized electrical panel"
@@ -46,7 +47,7 @@ const serviceListSchema = {
     </div>
   </section>
 
-  <section class="service-index" aria-label="V12 Electric services">
+  <section class="service-index" aria-label={`${business.name} services`}>
     {
       services.map((service, index) => (
         <article class="service-overview-item">

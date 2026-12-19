@@ -1,3 +1,4 @@
+import { business } from "./business.mjs";
 export type ReviewSource = "Google" | "Thumbtack";
 
 export interface ReviewProof {
@@ -24,7 +25,7 @@ export const reviewProof: ReviewProof[] = [
     date: "",
     text: "Came out on short notice and solved our electrical issue. Eric gave very detailed explanation of all services being recommended. They even agreed to return later the same day to install a couple of pendant lights as well. The service was friendly and affordable. We will definitely be calling TruLuxe for all electrical issues in the future.",
     excerpt:
-      "Came out on short notice and solved our electrical issue. Eric gave very detailed explanation of all services being recommended.",
+      "Came out on short notice and solved our electrical issue.",
     photo: {
       src: "/images/proof/reviews/kirk-b-pendants.webp",
       alt: "Mid-century pendant lights installed over a dining area",
@@ -32,6 +33,7 @@ export const reviewProof: ReviewProof[] = [
   },
   {
     id: "google-louise-ch",
+    excerpt: "He installed two new GFCI outlets in our primary bathroom.",
     source: "Google",
     author: "Louise C. H.",
     rating: 5,
@@ -40,6 +42,7 @@ export const reviewProof: ReviewProof[] = [
   },
   {
     id: "google-john-r",
+    excerpt: "He found the cause of the problem and fixed it quickly. He was professional, on-time, and reasonably priced.",
     source: "Google",
     author: "John R.",
     rating: 5,
@@ -48,6 +51,7 @@ export const reviewProof: ReviewProof[] = [
   },
   {
     id: "google-derek-g",
+    excerpt: "I've worked with many electricians over the years and this has been the best experience I can remember.",
     source: "Google",
     author: "Derek G.",
     rating: 5,

@@ -1,10 +1,11 @@
+import { business } from "../data/business.mjs";
 export function GET() {
   return new Response(
     [
       "User-agent: *",
       "Allow: /",
       "",
-      "Sitemap: https://v12electric.com/sitemap.xml",
+      `Sitemap: ${business.url}/sitemap.xml`,
       "",
     ].join("\n"),
     {

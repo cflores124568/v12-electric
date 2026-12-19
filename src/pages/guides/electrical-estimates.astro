@@ -1,0 +1,63 @@
+---
+import { business } from "../../data/business.mjs";
+import InteriorLayout from "../../layouts/InteriorLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { toFaqSchema } from "../../data/seo";
+
+const path = "/guides/electrical-estimates/";
+const headline = "How to compare electrical estimates";
+const image = "/images/about-planning-still-life-v3.webp";
+const alt = "Lighting samples, plans, and testing tools on a workbench";
+const description = "Compare electrical quotes for a Coachella Valley home. Check equipment, wiring routes, permit fees, finish repairs, and what could change the price.";
+const checks = [
+  ["Equipment", "Match model numbers and quantities. For a kitchen, count fixtures, dimmers, and keypads separately. Check who supplies each one and whether programming is included."],
+  ["Wiring route", "Ask where the wiring will run and what will be visible. Two bids for the same garage charger can differ because one follows an exterior wall and the other conceals wiring above a finished ceiling."],
+  ["Local approvals", "Confirm which city and utility serve the property. Ask who handles any required applications, fees, inspection visits, and scheduling. Mark each fee as included, estimated, or paid separately."],
+  ["Finish repairs", "If the route crosses drywall, stucco, or a paved driveway, find out who patches, paints, or restores the surface. Include that work when comparing totals."],
+  ["Changes and handoff", "Ask how changes are priced and approved. Agree on what you will receive at completion, such as a circuit directory, equipment documentation, or a walkthrough of lighting scenes."],
+];
+const faqs = [
+  { question: "Why does only one EV charger quote include a panel upgrade?", answer: "The estimates may assume different charging speeds or different existing loads. Ask both contractors what charging rate they priced, how they assessed available capacity, and whether the upgrade is required for that specific plan or listed as an option." },
+  { question: "How do I compare a price allowance with a fixed price?", answer: "An allowance sets aside an estimated amount for an undecided item. Ask how the final selection changes the bill. For example, a lighting allowance may cover the fixtures while installation and programming appear elsewhere in the estimate." },
+  { question: "What should I send to get comparable quotes?", answer: "Give each contractor the same city, project description, equipment model, preferred location, and photos of the work area. Mention planned additions such as a second EV or a pool so each quote accounts for the same future needs." },
+];
+---
+<InteriorLayout
+  title={`${headline} | ${business.name}`}
+  description={description}
+  image={image}
+  imageAlt={alt}
+  pageType="article"
+  breadcrumbs={[{ name: "Electrical estimates", path }]}
+  structuredData={[{
+    "@type": "Article",
+    "@id": `${business.url}${path}#article`,
+    mainEntityOfPage: { "@id": `${business.url}${path}#webpage` },
+    headline, description, image: business.url + image,
+    author: { "@id": `${business.url}/#business` },
+  }, toFaqSchema(faqs)]}
+>
+  <PageHero eyebrow="Coachella Valley homeowner guide" title={headline} image={image} alt={alt}
+    description="Compare the same equipment, installation route, fees, and finish work side by side. Add any excluded work to each total before deciding which quote costs less." />
+  <section class="process-timeline section-pad" aria-label="Estimate checklist">
+    {checks.map(([label, detail], i) => (
+      <article>
+        <span class="process-big-number">0{i + 1}</span>
+        <div><h2>{label}</h2><p>{detail}</p></div>
+      </article>
+    ))}
+  </section>
+  <section class="process-intro section-pad">
+    <p class="section-label">Example</p>
+    <div>
+      <h2>Two bids for a garage charger.</h2>
+      <p class="body-large">One bid includes a wall connector and a trip back for inspection. The other assumes you already own the charger and will arrange inspection access. Ask for the equipment and return visit to be priced separately so you can compare the same job.</p>
+      <p class="body-large">Check the <a href="/services/ev-charger-installation/">charger installation scope</a> and find <a href="/service-areas/">your city’s permit information</a>.</p>
+    </div>
+  </section>
+  <FaqSection faqs={faqs} title="Questions about quotes" />
+</InteriorLayout>
+<style>
+  .body-large a { text-decoration: underline; text-underline-offset: .16em; }
+</style>

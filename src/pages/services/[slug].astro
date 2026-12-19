@@ -1,6 +1,8 @@
 ---
+import { business } from "../../data/business.mjs";
 import type { GetStaticPaths } from "astro";
 import InteriorLayout from "../../layouts/InteriorLayout.astro";
+import { serviceAreaCities } from "../../data/service-areas";
 import ServiceHero from "../../components/ServiceHero.astro";
 import ServiceStatement from "../../components/ServiceStatement.astro";
 import ServiceScope from "../../components/ServiceScope.astro";
@@ -23,17 +25,18 @@ const { service, index } = Astro.props as { service: Service; index: number };
 const faqs = serviceFaqs[service.slug] ?? [];
 const sequence = String(index + 1).padStart(2, "0");
 const total = String(services.length).padStart(2, "0");
-const pageUrl = `https://v12electric.com/services/${service.slug}/`;
-const title = `${service.title} | V12 Electric Coachella Valley`;
-const description = `V12 Electric provides ${service.title.toLowerCase()} across Palm Springs and the Coachella Valley, with clear planning, clean installation, and final testing.`;
+const pageUrl = `${business.url}/services/${service.slug}/`;
+const relatedCities = serviceAreaCities.filter((area) => area.serviceSlugs.includes(service.slug));
+const title = `${service.title} in Coachella Valley | ${business.name}`;
+const description = `${service.summary} Serving the Coachella Valley.`;
 const serviceSchema = {
   "@type": "Service",
   "@id": `${pageUrl}#service`,
   name: service.title,
   description,
   url: pageUrl,
-  image: `https://v12electric.com${service.image}`,
-  provider: { "@id": "https://v12electric.com/#business" },
+  image: `${business.url}${service.image}`,
+  provider: { "@id": `${business.url}/#business` },
   areaServed: {
     "@type": "Place",
     name: "Coachella Valley, California",
@@ -96,5 +99,21 @@ const sectionOrder = {
     ))
   }
 
+  <section class="process-intro section-pad">
+    <p class="section-label">Planning your project</p>
+    <div>
+      <h2>What to check before you book</h2>
+      <p class="body-large">Find local permit contacts and utility information in our <a href="/service-areas/">Coachella Valley directory</a>. See <a href="/guides/electrical-estimates/">how to compare estimates</a> for equipment, labor, and fees.</p>
+      {relatedCities.length > 0 && (
+        <nav aria-label="Related city guides">
+          {relatedCities.map((area) => <a href={`/service-areas/${area.slug}/`}>{area.city}</a>)}
+        </nav>
+      )}
+    </div>
+  </section>
   <ServiceNav service={service} />
 </InteriorLayout>
+<style>
+  .process-intro nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; }
+  .process-intro a { text-decoration: underline; text-underline-offset: .2em; }
+</style>

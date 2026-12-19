@@ -1,4 +1,5 @@
 ---
+import { business } from "../data/business.mjs";
 import BrandLogo from "./BrandLogo.astro";
 import { googleReviewUrl } from "../data/site";
 import Arrow from "./Arrow.astro";
@@ -10,20 +11,20 @@ import GoogleMark from "./GoogleMark.astro";
     <div class="footer-brand">
       <BrandLogo />
       <p>Licensed electrical work across the Coachella Valley.</p>
-      <p class="footer-license">California contractor license #1114737 · Bonded and insured</p>
+      <p class="footer-license">California contractor license #{business.licenseNumber} · Bonded and insured</p>
     </div>
 
     <section class="footer-inquiry" id="project-inquiries" aria-labelledby="footer-inquiry-title">
-      <p class="footer-kicker">Planning something?</p>
-      <h2 id="footer-inquiry-title">Start with a written estimate.</h2>
-      <p>Tell us where the property is and what needs doing.</p>
+      <p class="footer-kicker">Request an estimate</p>
+      <h2 id="footer-inquiry-title">Call or text {business.phoneDisplay}.</h2>
+      <p>Include the city, a short description of the work, and a photo of the panel if you have one. Written estimate follows. For urgent work, call to check availability.</p>
       <div class="footer-actions">
-        <a class="footer-phone" href="tel:+17605676593">Call (760) 567-6593</a>
+        <a class="footer-phone" href={`tel:${business.phone}`}>Call {business.phoneDisplay}</a>
         <a class="footer-phone" href={googleReviewUrl} target="_blank" rel="noreferrer">
           <GoogleMark /> Leave a Google review <Arrow />
         </a>
         <a class="footer-contact-link" href="/contact/">
-          Start a conversation <Arrow />
+          Contact options <Arrow />
         </a>
       </div>
     </section>
@@ -48,6 +49,7 @@ import GoogleMark from "./GoogleMark.astro";
           <li><a href="/about/">About</a></li>
           <li><a href="/process/">Our process</a></li>
           <li><a href="/projects/">Projects</a></li>
+          <li><a href="/guides/electrical-estimates/">Compare estimates</a></li>
           <li><a href="/contact/">Contact</a></li>
         </ul>
       </div>
@@ -64,7 +66,7 @@ import GoogleMark from "./GoogleMark.astro";
   </div>
 
   <div class="footer-meta">
-    <p>© 2026 V12 Electric. All rights reserved.</p>
+    <p>© 2026 {business.name}. All rights reserved.</p>
     <nav class="footer-legal" aria-label="Legal">
       <a href="/privacy/">Privacy</a>
       <a href="/terms/">Terms</a>

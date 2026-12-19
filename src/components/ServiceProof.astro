@@ -1,4 +1,5 @@
 ---
+import { business } from "../data/business.mjs";
 import type { Service } from "../data/site";
 import Arrow from "./Arrow.astro";
 
@@ -22,7 +23,7 @@ const { service } = Astro.props;
         />
       </figure>
       <div class="service-proof-copy section-pad" data-reveal="up">
-        <p class="section-label">The V12 approach</p>
+        <p class="section-label">The {business.shortName} approach</p>
         <blockquote>{service.closing}</blockquote>
         <a class="button button-primary" href="/contact/">
           Plan Your Project <Arrow />
@@ -46,7 +47,7 @@ const { service } = Astro.props;
       </figure>
       <div class="service-proof-overlay-copy section-pad">
         <p class="section-label" data-reveal="up">
-          The V12 approach
+          The {business.shortName} approach
         </p>
         <blockquote data-reveal="up">{service.closing}</blockquote>
         <a class="button button-light" href="/contact/" data-reveal="up" data-delay="1">
@@ -61,7 +62,7 @@ const { service } = Astro.props;
   service.layout === "ledger" && (
     <section class="service-proof-inset section-pad">
       <div class="service-proof-inset-copy" data-reveal="up">
-        <p class="section-label">The V12 approach</p>
+        <p class="section-label">The {business.shortName} approach</p>
         <blockquote>{service.closing}</blockquote>
         <a class="button button-primary" href="/contact/">
           Plan Your Project <Arrow />

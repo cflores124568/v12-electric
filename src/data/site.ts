@@ -1,3 +1,6 @@
+import { business } from "./business.mjs";
+export { business };
+
 export const services = [
   {
     slug: "electrical-systems",
@@ -6,7 +9,7 @@ export const services = [
     shortTitle: "Power",
     layout: "split",
     statementTitle: "Built in, not bolted on.",
-    summary: "Panels, wiring, and complete electrical systems for the whole property.",
+    summary: "Service equipment, panels, branch circuits, and equipment runs for new builds, remodels, and additions.",
     image: "/images/services/electrical-systems.webp",
     alt: "Yellow and white NM-B wiring and blue electrical boxes in a wood-framed desert home",
     proofImage: "/images/electrical-systems.webp",
@@ -79,7 +82,7 @@ export const services = [
     shortTitle: "EV charging",
     layout: "ledger",
     statementTitle: "The charger is the easy part.",
-    summary: "Level 2 charging planned around service capacity, routing, parking, and inspection requirements.",
+    summary: "Tesla Wall Connectors and J1772 chargers, installed after a load calculation shows what your service can carry.",
     image: "/images/services/ev-charger-installation.webp",
     alt: "Wall-mounted EV charger with a separate cable hook and holster in a desert carport",
     proofImage: "/images/proof/ev-charger-hardwired-240.webp",
@@ -152,7 +155,7 @@ export const services = [
     shortTitle: "Upgrades",
     layout: "split",
     statementTitle: "Capacity first, hardware second.",
-    summary: "Modernize the electrical backbone before new loads turn into nuisance trips or unsafe workarounds.",
+    summary: "Panel and service replacements sized to the real load, including Zinsco, Federal Pacific, and Challenger swap-outs.",
     image: "/images/services/panel-service-upgrades.webp",
     alt: "Outdoor meter-main with an open breaker door and PVC conduit on a desert home's stucco wall",
     proofImage: "/images/proof/service-upgrade.webp",
@@ -596,7 +599,7 @@ export const services = [
     proofImage: "/images/proof/ceiling-lighting.webp",
     proofAlt: "Custom ceiling lighting installation with multiple fixture layers",
     intro:
-      "Lighting fails in predictable ways: LEDs that buzz on the wrong dimmer, five unmarked switches by the front door, and a patio running off a completely separate system. As a certified Lutron installer, Eric specs the fixtures and the control system together — Caséta, RA3, or HomeWorks — wires the loads by scene, and sets the levels on site at night with you standing there.",
+      "Lighting fails in predictable ways: LEDs that buzz on the wrong dimmer, five unmarked switches by the front door, and a patio running off a completely separate system. We plan the fixtures and Lutron controls together, group the lights by scene, and fine-tune the levels with you after dark.",
     inclusions: [
       {
         label: "Lutron lighting and controls",
@@ -744,6 +747,7 @@ export const lutronCredential = {
 export const projects = [
   {
     title: "Desert Home Lighting & EV",
+    serviceSlug: "ev-charger-installation",
     category: "Lighting + EV charging",
     image: "/images/projects/desert-home-landscape-lighting.webp",
     alt: "Modern desert home at dusk with facade, step, and landscape lighting and an EV charging pedestal",
@@ -752,6 +756,7 @@ export const projects = [
   },
   {
     title: "Layered Kitchen Lighting",
+    serviceSlug: "lutron-lighting-controls",
     category: "Lighting + Controls",
     image: "/images/projects/kitchen-pendant-lighting.webp",
     alt: "Contemporary kitchen with pendant fixtures over the island and recessed ceiling lighting",
@@ -759,6 +764,7 @@ export const projects = [
   },
   {
     title: "Home EV Charging",
+    serviceSlug: "ev-charger-installation",
     category: "EV charging",
     image: "/images/projects/ev-charger-desert.webp",
     alt: "Wall-mounted EV charging connector at a desert home with a vehicle parked alongside",
@@ -766,6 +772,7 @@ export const projects = [
   },
   {
     title: "Service & Panel Verification",
+    serviceSlug: "panel-service-upgrades",
     category: "Electrical Systems",
     image: "/images/projects/panel-verification.webp",
     alt: "Electrician measuring voltage at a panel's main lugs with a Fluke tester",
@@ -773,6 +780,7 @@ export const projects = [
   },
   {
     title: "New-Build Coordination",
+    serviceSlug: "design-planning",
     category: "Design & Planning",
     image: "/images/projects/new-build-conduit.webp",
     alt: "Neatly bent conduit runs and a junction box installed before wall finishes",
@@ -780,6 +788,7 @@ export const projects = [
   },
   {
     title: "Commercial Rough-In",
+    serviceSlug: "commercial-electrical",
     category: "Commercial",
     image: "/images/projects/commercial-rough-in.webp",
     alt: "Labeled junction boxes and flexible conduit runs during a commercial rough-in",
@@ -795,18 +804,5 @@ export const navItems = [
   { label: "Process", href: "/process/" },
   { label: "Contact", href: "/contact/" },
 ] as const;
-
-export const business = {
-  name: "V12 Electric",
-  ownerName: "Eric",
-  formerName: "TruLuxe Electric",
-  licenseNumber: "1114737",
-  licenseLabel: "California contractor license #1114737",
-  phone: "+17605676593",
-  phoneDisplay: "(760) 567-6593",
-  googleReviewUrl: "https://g.page/r/CaT51ChcH1bCEBM/review",
-  serviceAreaSummary:
-    "Palm Springs, Cathedral City, Desert Hot Springs, Rancho Mirage, Palm Desert, Indian Wells, La Quinta, Indio, and Coachella",
-} as const;
 
 export const googleReviewUrl = business.googleReviewUrl;

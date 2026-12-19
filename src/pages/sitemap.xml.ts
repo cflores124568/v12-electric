@@ -1,12 +1,14 @@
+import { business } from "../data/business.mjs";
 import { serviceAreaCities } from "../data/service-areas";
 import { services } from "../data/site";
 
-const siteUrl = "https://v12electric.com";
+const siteUrl = business.url;
 const staticPaths = [
   "/",
   "/services/",
   "/service-areas/",
   "/projects/",
+  "/guides/electrical-estimates/",
   "/about/",
   "/process/",
   "/contact/",

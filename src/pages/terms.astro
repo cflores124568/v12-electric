@@ -1,11 +1,12 @@
 ---
+import { business } from "../data/business.mjs";
 import InteriorLayout from "../layouts/InteriorLayout.astro";
 import PageHero from "../components/PageHero.astro";
 ---
 
 <InteriorLayout
-  title="Terms of Service | V12 Electric"
-  description="Read the V12 Electric terms for website use, electrical service inquiries, scheduling links, project information, urgent conditions, and external links."
+  title={`Terms of Service | ${business.name}`}
+  description={`Read the ${business.name} terms for website use, electrical service inquiries, scheduling links, project information, urgent conditions, and external links.`}
   image="/images/design-planning.webp"
   imageAlt="Electrical design marked on an architectural plan"
   pageType="article"
@@ -24,7 +25,7 @@ import PageHero from "../components/PageHero.astro";
     <p class="legal-meta">Last reviewed: August 5, 2026</p>
     <h2>Website information</h2>
     <p>
-      This website shares general information about V12 Electric services and helps prospective
+      This website shares general information about {business.name} services and helps prospective
       customers start a conversation. Information on the site is not a quote, diagnosis, permit,
       engineering opinion, or promise that a project can be scheduled.
     </p>
@@ -33,8 +34,7 @@ import PageHero from "../components/PageHero.astro";
     <p>
       Sending an inquiry or selecting a scheduling link does not by itself create a contractor or
       customer relationship, work order, estimate, or service commitment. Scope, availability,
-      pricing, permits, utility coordination, and timing must be confirmed directly with V12
-      Electric.
+      pricing, permits, utility coordination, and timing must be confirmed directly with {business.name}.
     </p>
 
     <h2>Project responsibilities</h2>
@@ -54,15 +54,15 @@ import PageHero from "../components/PageHero.astro";
 
     <h2>Content and external links</h2>
     <p>
-      V12 Electric may update, remove, or correct website content without notice. External booking,
+      {business.name} may update, remove, or correct website content without notice. External booking,
       review, social, map, and other linked services are controlled by their respective providers;
       using one is subject to that provider's terms and privacy policy.
     </p>
 
     <h2>Contact</h2>
     <p>
-      Questions about these terms can be directed to V12 Electric at
-      <a href="tel:+17605676593">(760) 567-6593</a>.
+      Questions about these terms can be directed to {business.name} at
+      <a href={`tel:${business.phone}`}>{business.phoneDisplay}</a>.
     </p>
   </article>
 </InteriorLayout>
