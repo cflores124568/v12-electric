@@ -1,6 +1,7 @@
 ---
 import { business } from "../data/business.mjs";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteScripts from "../components/SiteScripts.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import ServiceAreaMap from "../components/ServiceAreaMap.astro";
@@ -46,7 +47,8 @@ const homepageServices = allServices.slice(0, 6);
 <BaseLayout
   title={`Coachella Valley Electrician | ${business.name}`}
   description={`${business.name} provides EV charger installation, panel upgrades, repairs, lighting, and residential and commercial electrical service across the Coachella Valley.`}
-  image={business.socialImage}
+  image="/images/hero-desert-night-poster.webp"
+  imageAlt="Desert home with architectural and landscape lighting at night"
   structuredData={toFaqSchema(homeFaqs)}
 >
   <div id="top" class="site-shell home-shell">
@@ -85,22 +87,14 @@ const homepageServices = allServices.slice(0, 6);
 
         <div class="hero-media" data-reveal="image">
           <video
-            autoplay
+            data-video-src="/videos/hero-desert-night.mp4"
             muted
             loop
             playsinline
-            preload="metadata"
+            preload="none"
             poster="/images/hero-desert-night-poster.webp"
             aria-label="A contemporary Palm Desert estate with layered architectural and landscape lighting at night"
           >
-            <source src="/videos/hero-desert-night.mp4" type="video/mp4" />
-            <img
-              src="/images/hero-bighorn-night.webp"
-              width="1717"
-              height="916"
-              alt="A contemporary Palm Desert estate with layered architectural and landscape lighting at night"
-              fetchpriority="high"
-            />
           </video>
         </div>
       </section>
@@ -248,49 +242,5 @@ const homepageServices = allServices.slice(0, 6);
     <SiteFooter />
   </div>
 
-  <script>
-    const menuButton = document.querySelector<HTMLButtonElement>(".menu-toggle");
-    const mobileMenu = document.querySelector<HTMLElement>(".mobile-menu");
-
-    const setMenuState = (open: boolean) => {
-      if (!menuButton || !mobileMenu) return;
-      menuButton.setAttribute("aria-expanded", String(open));
-      menuButton.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-      mobileMenu.setAttribute("aria-hidden", String(!open));
-      mobileMenu.toggleAttribute("inert", !open);
-      document.body.classList.toggle("menu-open", open);
-    };
-
-    menuButton?.addEventListener("click", () => {
-      setMenuState(menuButton.getAttribute("aria-expanded") !== "true");
-    });
-
-    mobileMenu?.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => setMenuState(false));
-    });
-
-    window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") setMenuState(false);
-    });
-
-    const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    if (reduceMotion || !("IntersectionObserver" in window)) {
-      revealItems.forEach((item) => item.classList.add("is-visible"));
-    } else {
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (!entry.isIntersecting) return;
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          });
-        },
-        { threshold: 0.16 },
-      );
-
-      revealItems.forEach((item) => observer.observe(item));
-    }
-  </script>
+  <SiteScripts />
 </BaseLayout>

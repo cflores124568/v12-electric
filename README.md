@@ -74,3 +74,9 @@ Confirm these with the business before publishing them as claims or structured d
 - [ ] SCE Charge Ready qualification
 - [ ] Business hours
 - [ ] Email, social profiles, Google Business Profile, Yelp, and Housecall Pro ownership
+
+## Search checks and contact events
+
+- `npm run check:seo` builds the static site and checks the sitemap pages, internal links, anchors, visible FAQs, breadcrumbs, and business markup.
+- `npm run check:links` builds the site and requests each external link once. A 404 or 410 fails the check. Review other errors manually because some city websites reject automated requests.
+- Contact actions push `event` and `page_path` into the in-memory `window.dataLayer`. The site does not transmit these events to an analytics provider. The event names are `call_click`, `text_click`, `ev_text_click`, `email_draft_opened`, and `estimate_submitted`. Only the last one requires a successful response from the configured form endpoint. Clicks do not confirm a conversation or a sent message.

@@ -122,6 +122,7 @@ const webpageSchema = {
   description,
   isPartOf: { "@id": websiteId },
   about: { "@id": businessId },
+  ...(breadcrumbs.length && !noIndex ? { breadcrumb: { "@id": `${canonical.href}#breadcrumb` } } : {}),
   primaryImageOfPage: {
     "@type": "ImageObject",
     url: pageImage.href,
@@ -176,6 +177,7 @@ const jsonLd = { "@context": "https://schema.org", "@graph": schemaGraph };
     <meta name="geo.region" content="US-CA" />
     <meta name="geo.placename" content="Coachella Valley" />
 
+    {Astro.url.pathname === "/" && <link rel="preload" as="image" href={image} fetchpriority="high" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="en-US" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
@@ -206,6 +208,14 @@ const jsonLd = { "@context": "https://schema.org", "@graph": schemaGraph };
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <slot />
+    <script>
+      import { trackContact } from "../lib/contact-events";
+      document.addEventListener("click", (event) => {
+        const link = event.target instanceof Element ? event.target.closest("a") : null;
+        if (link?.protocol === "tel:") trackContact("call_click");
+        if (link?.protocol === "sms:") trackContact(link.id === "ev-sms" ? "ev_text_click" : "text_click");
+      });
+    </script>
     <aside class="mobile-contact-bar" aria-label={`Contact ${business.name}`}>
       <a href={`tel:${business.phone}`}>Call</a>
       <a href={`sms:${business.phone}`}>Text</a>

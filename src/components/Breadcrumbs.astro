@@ -1,0 +1,27 @@
+---
+interface Props {
+  items?: readonly { name: string; path: string }[];
+}
+const { items = [] } = Astro.props;
+const trail = [{ name: "Home", path: "/" }, ...items];
+---
+{items.length > 0 && (
+  <nav class="section-pad" aria-label="Breadcrumb">
+    <ol>
+      {trail.map((item, i) => (
+        <li>
+          {i > 0 && <span aria-hidden="true">/</span>}
+          {i === trail.length - 1 ? <strong aria-current="page">{item.name}</strong> : <a href={item.path}>{item.name}</a>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+<style>
+  nav { background:var(--white); color:var(--navy); border-top:1px solid var(--line); padding-block:1.4rem; }
+  ol, li { display:flex; align-items:baseline; gap:.6rem; }
+  ol { flex-wrap:wrap; list-style:none; margin:0; padding:0; font-size:.85rem; }
+  span { color:var(--charcoal); }
+  a { text-decoration:underline; text-underline-offset:.2em; }
+  a:hover { color:var(--blue); }
+</style>

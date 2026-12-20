@@ -26,11 +26,17 @@
   const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (reduceMotion) {
-    document.querySelectorAll<HTMLVideoElement>(".hero-media video").forEach((video) => {
-      video.removeAttribute("autoplay");
-      video.pause();
-    });
+  const video = document.querySelector<HTMLVideoElement>("video[data-video-src]");
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (video && !reduceMotion && !connection?.saveData) {
+    const playHero = () => {
+      video.src = video.dataset.videoSrc!;
+      video.muted = true;
+      // Autoplay policies can leave the poster as the only visible frame.
+      video.play().catch(() => {});
+    };
+    if (document.readyState === "complete") playHero();
+    else window.addEventListener("load", playHero, { once: true });
   }
 
   if (reduceMotion || !("IntersectionObserver" in window)) {

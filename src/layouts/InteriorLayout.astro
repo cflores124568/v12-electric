@@ -1,4 +1,5 @@
 ---
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import BaseLayout from "./BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
@@ -30,6 +31,7 @@ const { active = "", showCta = true, overlayHeader = false, shellClass = "", ...
     <SiteHeader active={active} overlay={overlayHeader} />
     <main id="main-content">
       <slot />
+      <Breadcrumbs items={seoProps.breadcrumbs} />
       {showCta && <ProjectCTA />}
     </main>
     <SiteFooter />

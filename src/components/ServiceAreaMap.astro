@@ -23,7 +23,7 @@ const mapCities = serviceAreaCities.map((city) => ({
 >
   <aside class="service-area-index-intro">
     <a class="service-map-logo" href="/" aria-label={`${business.name} home`}>
-      <img src="/images/v12-map-pin-mark.png" width="1089" height="446" alt="" />
+      <img loading="lazy" src="/images/v12-map-pin-mark.png" width="1089" height="446" alt="" />
       <span>Electric</span>
     </a>
 
@@ -82,7 +82,7 @@ const mapCities = serviceAreaCities.map((city) => ({
 </section>
 
 <script>
-  import L from "leaflet";
+  import type { LatLngExpression, Marker } from "leaflet";
 
   interface MapCity {
     slug: string;
@@ -99,6 +99,24 @@ const mapCities = serviceAreaCities.map((city) => ({
   const cityDataElement = root?.querySelector<HTMLScriptElement>("[data-service-area-cities]");
 
   if (root && mapElement && cityDataElement) {
+    const start = () => initializeMap(root, mapElement, cityDataElement).catch(() => {
+      // Keep the server-rendered city links usable if the map chunk fails.
+      mapElement.textContent = "Map unavailable. Select a city for local service details.";
+    });
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        void start();
+      }, { rootMargin: "600px" });
+      observer.observe(mapElement);
+    } else {
+      void start();
+    }
+  }
+
+  async function initializeMap(root: HTMLElement, mapElement: HTMLElement, cityDataElement: HTMLScriptElement) {
+    const { default: L } = await import("leaflet");
     const cities = JSON.parse(cityDataElement.textContent ?? "[]") as MapCity[];
     const cityTriggers = root.querySelectorAll<HTMLAnchorElement>("[data-city-trigger]");
     const cityPage = root.querySelector<HTMLAnchorElement>("[data-city-page]");
@@ -135,7 +153,7 @@ const mapCities = serviceAreaCities.map((city) => ({
       },
     ).addTo(map);
 
-    const coverageBoundary: L.LatLngExpression[] = [
+    const coverageBoundary: LatLngExpression[] = [
       [33.99, -116.66],
       [34.08, -116.5],
       [33.98, -116.25],
@@ -174,7 +192,7 @@ const mapCities = serviceAreaCities.map((city) => ({
 
       return L.divIcon({
         className: "v12-map-marker",
-        html: `<span class="${classNames.join(" ")}"><span class="v12-map-pin-face"><img src="/images/v12-map-pin-mark.png" alt="" /></span></span>`,
+        html: `<span class="${classNames.join(" ")}"><span class="v12-map-pin-face"><img loading="lazy" src="/images/v12-map-pin-mark.png" alt="" /></span></span>`,
         iconSize: selected ? [62, 76] : [46, 58],
         iconAnchor: selected ? [31, 72] : [23, 55],
         popupAnchor: selected ? [0, -66] : [0, -50],
@@ -200,7 +218,7 @@ const mapCities = serviceAreaCities.map((city) => ({
       return content;
     };
 
-    const markerBySlug = new Map<string, L.Marker>();
+    const markerBySlug = new Map<string, Marker>();
 
     cities.forEach((city, index) => {
       const marker = L.marker([city.lat, city.lng], {

@@ -179,6 +179,7 @@ const textLink = `sms:${phoneNumber}`;
 
   <script>
     import { business } from "../data/business.mjs";
+    import { trackContact } from "../lib/contact-events";
     const form = document.querySelector<HTMLFormElement>("[data-inquiry-form]");
     const success = document.querySelector<HTMLElement>("[data-inquiry-success]");
     const status = form?.querySelector<HTMLElement>(".form-status");
@@ -255,6 +256,7 @@ const textLink = `sms:${phoneNumber}`;
           });
           if (!response.ok) throw new Error(String(response.status));
           showSuccess();
+          trackContact("estimate_submitted");
           return;
         } catch {
           status.dataset.tone = "error";
@@ -284,6 +286,7 @@ const textLink = `sms:${phoneNumber}`;
         payload.details,
       ].join("\n");
 
+      trackContact("email_draft_opened");
       window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
       status.dataset.tone = "";
       status.textContent = "Your email app is opening with the inquiry prepared. Press send to finish.";

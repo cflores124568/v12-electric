@@ -146,7 +146,7 @@ export const serviceAreaCities: ServiceAreaCity[] = [
     utility: "Confirm from the property: SCE and IID both serve parts of the city.",
     permitAuthority: "Rancho Mirage Building and Safety Division",
     permitUrl:
-      "https://ranchomirageca.gov/Building%20Plan%20Review%20Submittal%20Requirements%20March%202025.pdf",
+      "https://ranchomirageca.gov/our_city/city_departments/building___safety.php",
     localFaq: {
       question: "Can you work around gated-community access and finished interiors?",
       answer:

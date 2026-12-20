@@ -1,6 +1,7 @@
 ---
 import { business } from "../../data/business.mjs";
 import type { GetStaticPaths } from "astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -39,6 +40,10 @@ const cityFaqs = [
       `Send the property address, a short description of the problem or planned equipment, and photos of the panel and work area when available. That gives ${business.name} a useful place to start.`,
   },
 ];
+const breadcrumbs = [
+  { name: "Service Areas", path: "/service-areas/" },
+  { name: `${city.city} Electrician`, path: `/service-areas/${city.slug}/` },
+];
 const citySchema = {
   "@type": "Service",
   "@id": `${business.url}/service-areas/${city.slug}/#service`,
@@ -63,10 +68,7 @@ const citySchema = {
   description={description}
   image={city.heroImage}
   imageAlt={city.heroAlt}
-  breadcrumbs={[
-    { name: "Service Areas", path: "/service-areas/" },
-    { name: `${city.city} Electrician`, path: `/service-areas/${city.slug}/` },
-  ]}
+  breadcrumbs={breadcrumbs}
   structuredData={[citySchema, toFaqSchema(cityFaqs)]}
 >
   <div id="top" class="site-shell city-shell">
@@ -215,6 +217,7 @@ const citySchema = {
         </div>
       </nav>
 
+      <Breadcrumbs items={breadcrumbs} />
       <ProjectCTA />
     </main>
 
