@@ -1,0 +1,60 @@
+---
+import { business } from "../../data/business.mjs";
+import InteriorLayout from "../../layouts/InteriorLayout.astro";
+import PageHero from "../../components/PageHero.astro";
+import EvPlanner from "../../components/EvPlanner.astro";
+import FaqSection from "../../components/FaqSection.astro";
+import { toFaqSchema } from "../../data/seo";
+
+const path = "/guides/ev-charger-installation-cost/";
+const headline = "What affects EV charger installation cost?";
+const description = "See how panel distance, attic access, conduit, and parking location affect EV charger installation costs in the Coachella Valley. Plan your installation.";
+const image = "/images/services/ev-charger-installation.webp";
+const alt = "Wall-mounted EV charger with a separate cable hook in a desert carport";
+const factors = [
+  ["Panel distance", "A charger beside the panel may have a short, direct circuit run. Across the house, the wiring may need to go up a wall, across the attic, and back down. That full path is the home run, and its length affects material and labor costs."],
+  ["Attic access", "Two garages can be the same distance from the panel but take different amounts of work. Open framing gives direct access. A low attic or a finished ceiling may require a different path or openings that need patching."],
+  ["Conduit", "A straight run along a garage wall differs from a route around windows, doorways, and corners. The number of bends, transitions, and mounting points affects installation time."],
+  ["Parking location", "A charger on a detached garage or driveway pedestal may need an underground route. Crossing a planted bed and restoring a paved driveway involve different work. Tell us where the car normally parks and which side has the charge port."],
+  ["Electrical capacity", "We review existing loads and the charger model before recommending equipment. If the proposed charging rate calls for additional work, we explain the options and what each would add to the scope."],
+  ["Equipment and fees", "Tell us if you already own the charger. When comparing bids, check who supplies mounting hardware, who handles local approvals, and whether permit fees, patching, and surface restoration are included."],
+];
+const faqs = [
+  { question: "Can I get a price from a photo of my panel?", answer: "A photo helps us start the conversation. It doesn’t show the full wiring route, attic access, or where the car parks. We confirm those conditions before preparing a written estimate." },
+  { question: "Is the closest wall always the least expensive location?", answer: "A short distance can still involve finished walls and several turns. A slightly longer route along accessible framing may take less labor. Ask for both locations to be considered if either one works for parking." },
+  { question: "Do I need to know the length of the home run?", answer: "No. An approximate distance is enough for the planner. Choose Unsure if you don’t know the route. We check the actual path on site." },
+];
+---
+<InteriorLayout
+  title={`EV Charger Installation Cost in Coachella Valley | ${business.name}`}
+  description={description} image={image} imageAlt={alt} pageType="article"
+  breadcrumbs={[{ name: "EV charger installation cost", path }]}
+  structuredData={[{
+    "@type": "Article", "@id": `${business.url}${path}#article`,
+    mainEntityOfPage: { "@id": `${business.url}${path}#webpage` },
+    headline, description, image: business.url + image,
+    author: { "@id": `${business.url}/#business` },
+  }, toFaqSchema(faqs)]}
+>
+  <PageHero eyebrow="Coachella Valley cost guide" title={headline} image={image} alt={alt}
+    description="We price each installation individually. The route from your panel to your parking spot, access along the way, and available electrical capacity determine the labor and materials in your written estimate." />
+  <nav class="section-pad" aria-label="EV installation resources">
+    <a class="button button-primary" href="#planner">Plan my installation</a>
+    <a href="/services/ev-charger-installation/">EV charger installation</a>
+    <a href="/guides/electrical-estimates/">Compare estimates</a>
+  </nav>
+  <section class="process-timeline section-pad" aria-label="Installation cost factors">
+    {factors.map(([label, text], i) => (
+      <article>
+        <span class="process-big-number">0{i + 1}</span>
+        <div><h2>{label}</h2><p>{text}</p></div>
+      </article>
+    ))}
+  </section>
+  <EvPlanner />
+  <FaqSection faqs={faqs} title="Before you request a quote" />
+</InteriorLayout>
+<style>
+  nav { display:flex; flex-wrap:wrap; align-items:center; gap:1.25rem 2rem; padding-block:2rem; }
+  nav a:not(.button) { text-decoration:underline; text-underline-offset:.2em; }
+</style>

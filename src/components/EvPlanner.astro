@@ -1,0 +1,136 @@
+---
+import { business } from "../data/business.mjs";
+import { serviceAreaCities } from "../data/service-areas";
+
+const questions = [
+  { key: "panel", label: "Where is the electrical panel?", options: ["Inside the garage", "Outside near the garage", "Opposite side of the house", "Other location"] },
+  { key: "distance", label: "How far is the panel from the charger location?", options: ["Under 10 feet", "10 to 25 feet", "Over 25 to 50 feet", "Over 50 feet"] },
+  { key: "access", label: "What access do you expect along the route?", options: ["Accessible attic", "Exposed framing", "Finished walls or ceilings", "Underground route", "Restricted attic access"] },
+  { key: "mount", label: "Where will the charger go?", options: ["Inside the garage", "Exterior wall", "Carport", "Detached garage", "Charging pedestal"] },
+];
+---
+<section id="planner" class="section-pad" aria-labelledby="planner-title">
+  <div>
+    <p class="section-label">EV project planner</p>
+    <h2 id="planner-title">Plan your charger installation</h2>
+    <p>Use rough distances and what you already know. Choose “Unsure” for anything you can’t see. No measurements or panel access needed.</p>
+    <p>Your answers stay on this page until you share them. Review the message and add your charger model before sending.</p>
+    <noscript><a href="/contact/">Call or text us to plan your installation.</a></noscript>
+  </div>
+  <div class="workspace" hidden>
+    <form>
+      {questions.map(({ key, label, options }, i) => (
+        <label>
+          <span><b>0{i + 1}</b> {label}</span>
+          <select name={key} required>
+            <option value="">Choose an answer</option>
+            {[...options, "Unsure"].map(option => <option>{option}</option>)}
+          </select>
+        </label>
+      ))}
+      <label>
+        City (optional)
+        <select name="city">
+          <option value="">Leave city out</option>
+          {serviceAreaCities.map(area => <option>{area.city}</option>)}
+        </select>
+      </label>
+      <button type="submit" class="button button-primary">Review my project</button>
+    </form>
+    <div id="ev-result" hidden>
+      <h3 tabindex="-1">Your installation summary</h3>
+      <p id="routing"></p>
+      <p>We’ll verify the route, electrical capacity, and materials on site before giving you a written estimate.</p>
+      <label>Edit your message<textarea rows="7"></textarea></label>
+      <div class="actions">
+        <a class="button button-primary" id="ev-sms" href={`sms:${business.phone}`}>Text my project details</a>
+        <button type="button" id="copy-plan">Copy message</button>
+        <button type="button" id="edit-plan">Edit answers</button>
+      </div>
+      <p role="status"></p>
+      <p>Prefer to talk? <a href={`tel:${business.phone}`}>Call {business.phoneDisplay}</a> or <a href="/contact/">request an estimate</a>.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  const workspace = document.querySelector<HTMLElement>("#planner .workspace")!;
+  const form = workspace.querySelector("form")!;
+  const result = workspace.querySelector<HTMLElement>("#ev-result")!;
+  const message = result.querySelector("textarea")!;
+  const sms = result.querySelector<HTMLAnchorElement>("#ev-sms")!;
+  const recipient = sms.getAttribute("href")!;
+  const feedback = result.querySelector<HTMLElement>('[role="status"]')!;
+  function updateTextLink() {
+    const appleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+      (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    sms.href = recipient + (appleMobile ? "&" : "?") + "body=" + encodeURIComponent(message.value);
+    sms.hidden = !message.value.trim();
+    feedback.textContent = "";
+  }
+  message.addEventListener("input", updateTextLink);
+  workspace.hidden = false;
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    const { panel, distance, access, mount, city } = Object.fromEntries(new FormData(form));
+    const notes: string[] = [];
+    if (panel === "Opposite side of the house" || distance === "Over 50 feet" || distance === "Over 25 to 50 feet")
+      notes.push("A longer circuit run can add wiring and conduit. We’ll compare routes from the panel to your parking spot.");
+    if (access === "Finished walls or ceilings" || access === "Restricted attic access")
+      notes.push("Limited access makes it worth comparing exposed conduit with a concealed route and any patching it requires.");
+    if (access === "Underground route" || mount === "Detached garage" || mount === "Charging pedestal")
+      notes.push("We’ll check how to reach the parking space and whether trenching or surface repairs would be involved.");
+    if (mount === "Exterior wall" || mount === "Carport")
+      notes.push("We’ll review weather exposure and where to mount the charger so the cable reaches the car.");
+    if ([panel, distance, access, mount].includes("Unsure"))
+      notes.push("We can confirm the missing details during a walkthrough.");
+    result.querySelector("#routing")!.textContent = notes.join(" ") ||
+      "We’ll check the path from the panel to your garage parking spot, including any turns and wall crossings.";
+    message.value = [
+      `I'd like an EV charger installation estimate${city ? " in " + city : ""}.`,
+      `Panel: ${panel}`, `Approximate distance: ${distance}`, `Access: ${access}`, `Charger location: ${mount}`,
+    ].join("\n");
+    updateTextLink();
+    form.hidden = true;
+    result.hidden = false;
+    result.querySelector("h3")!.focus();
+  });
+  result.querySelector("#edit-plan")!.addEventListener("click", () => {
+    result.hidden = true;
+    form.hidden = false;
+    form.querySelector("select")!.focus();
+  });
+  result.querySelector("#copy-plan")!.addEventListener("click", async () => {
+    try {
+      if (!message.value.trim()) {
+        feedback.textContent = "Add a message first.";
+        return;
+      }
+      await navigator.clipboard.writeText(message.value);
+      feedback.textContent = "Message copied.";
+    } catch {
+      message.select();
+      feedback.textContent = "Use your device’s Copy command on the selected message.";
+    }
+  });
+</script>
+
+<style>
+  #planner { display:grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap:clamp(2rem,6vw,6rem); background:var(--deep); color:var(--white); padding-block:var(--section-space); }
+  [hidden] { display:none !important; }
+  .section-label { color:#96bcff; }
+  h2, h3 { font-family:var(--display); line-height:1.25; margin-block:1rem; }
+  h2 { font-size:clamp(1.45rem,3vw,3rem); overflow-wrap:anywhere; }
+  p { margin-block:1rem; }
+  .workspace { background:var(--white); color:var(--navy); padding:clamp(1.2rem,3vw,3rem); min-width:0; }
+  form, label { display:grid; gap:1.25rem; grid-template-columns:minmax(0,1fr); }
+  label { gap:.4rem; font-size:.9rem; font-weight:600; }
+  b { color:var(--blue); margin-right:.35rem; }
+  select, textarea { width:100%; color:var(--navy); border:1px solid var(--steel); background:white; padding:.8rem; font:400 1rem/1.5 var(--body); }
+  .actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.2rem; }
+  button { cursor:pointer; }
+  button[type="button"], p a { text-decoration:underline; text-underline-offset:.2em; }
+  button[type="button"] { background:none; color:inherit; border:0; padding:.6rem 0; font:inherit; }
+  .button { white-space:normal; text-align:center; line-height:1.4; }
+  @media(max-width:850px) { #planner { grid-template-columns:minmax(0,1fr); } }
+</style>

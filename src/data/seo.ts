@@ -18,7 +18,7 @@ export const homeFaqs: readonly FaqItem[] = [
   {
     question: "How do I request an electrical quote?",
     answer:
-      `Call or text ${business.phoneDisplay} with the city, a short description of the work, and a photo of the panel if you have one. A written estimate follows. For urgent work, call to check availability.`,
+      `Call or text ${business.phoneDisplay} with the city, a short description of the work, and a photo of the panel if you have one. We review site access, routing, equipment, and electrical capacity before preparing a written estimate. For urgent work, call to check availability.`,
   },
   {
     question: "Does an EV charger or panel upgrade require a permit?",
@@ -55,6 +55,10 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
         "Pricing follows the scope after the walkthrough and load review. Larger projects are quoted in writing by phase so it is clear what is included at rough-in and at trim.",
     },  ],
   "ev-charger-installation": [
+    {
+      question: "How much does EV charger installation cost in the Coachella Valley?",
+      answer: "We quote each property individually. The length of the circuit from the panel, attic access, conduit bends, parking location, and available electrical capacity all affect labor and materials. We confirm the route on site before providing a written estimate.",
+    },
     {
       question: `Can ${business.name} install Tesla and universal Level 2 chargers?`,
       answer:
@@ -203,7 +207,7 @@ export const serviceFaqs: Record<string, readonly FaqItem[]> = {
     {
       question: "How is troubleshooting billed?",
       answer:
-        "Diagnosis is billed for the time it takes to find the cause. Once the problem is identified, you get the repair price before any work is authorized.",
+        "Ask about the diagnostic charge when scheduling. Once we identify the cause, we explain the repair and its price before you approve the work.",
     },
     {
       question: "Can the problem be found without opening walls?",

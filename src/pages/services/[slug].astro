@@ -77,6 +77,13 @@ const sectionOrder = {
 >
   <ServiceHero service={service} sequence={sequence} total={total} />
 
+  {service.slug === "ev-charger-installation" && (
+    <nav class="ev-links section-pad" aria-label="EV charger estimates">
+      <a class="button button-primary" href="/guides/ev-charger-installation-cost/#planner">Plan my installation</a>
+      <a class="text-link" href="/guides/ev-charger-installation-cost/">What affects installation cost?</a>
+    </nav>
+  )}
+
   {service.slug === "lutron-lighting-controls" && <LutronCredential link />}
 
   {
@@ -114,6 +121,8 @@ const sectionOrder = {
   <ServiceNav service={service} />
 </InteriorLayout>
 <style>
+  .ev-links { display:flex; align-items:center; flex-wrap:wrap; gap:1.25rem 2rem; padding-block:2rem; }
+  .ev-links .text-link { white-space:normal; }
   .process-intro nav { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin-top: 1.5rem; }
   .process-intro a { text-decoration: underline; text-underline-offset: .2em; }
 </style>

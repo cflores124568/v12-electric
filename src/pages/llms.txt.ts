@@ -27,6 +27,7 @@ ${business.name} plans and performs EV charger installations, panel and service 
 - [Home](${business.url}/): Overview, project proof, reviews, and service-area coverage.
 - [Electrical services](${business.url}/services/): Complete service directory.
 - [Service areas](${business.url}/service-areas/): Coachella Valley coverage, city by city.
+- [EV charger installation cost and planner](${business.url}/guides/ev-charger-installation-cost/): How site access, routing, and capacity affect the written estimate.
 - [Compare electrical estimates](${business.url}/guides/electrical-estimates/): Equipment, routing, permit fees, and exclusions.
 - [Projects](${business.url}/projects/): Selected completed electrical work.
 - [Process](${business.url}/process/): Discovery, coordination, installation, and verification.

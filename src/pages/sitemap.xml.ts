@@ -9,6 +9,7 @@ const staticPaths = [
   "/service-areas/",
   "/projects/",
   "/guides/electrical-estimates/",
+  "/guides/ev-charger-installation-cost/",
   "/about/",
   "/process/",
   "/contact/",
